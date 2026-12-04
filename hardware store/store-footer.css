@@ -1,0 +1,52 @@
+footer.store-footer {
+  margin: 0;
+  padding: 0;
+  background: #03192a;
+  color: white;
+  font: 14px/1.45 Arial, sans-serif;
+}
+.sf-content { position: relative; margin: 0 auto; }
+.sf-content h2 { margin: 0 0 8px; font: bold 15px/1.2 Arial, sans-serif; }
+.sf-content p { margin: 0; }
+.sf-content img, .sf-content a { display: block; }
+.sf-content a { color: inherit; text-decoration: none; }
+.sf-content a:focus-visible { outline: 2px solid #ff9800; outline-offset: 1px; }
+.sf-bottom { display: flex; justify-content: space-between; gap: 10px; }
+
+/* The artwork supplies the exact desktop lettering and icons. Align the
+   semantic content and keyboard-accessible links with their printed positions. */
+@media (min-width: 760px) and (forced-colors: none) {
+  .sf-content {
+    aspect-ratio: 1199 / 174;
+    container-type: inline-size;
+    background: url("assets/store-footer.png") center / 100% 100% no-repeat;
+    color: transparent;
+  }
+  .sf-content > div { position: absolute; top: 11%; }
+  .sf-content h2 { font-size: 1.14cqw; line-height: 1.35cqw; margin: 0 0 .65cqw; }
+  .sf-content p, .sf-content a, .sf-bottom { font-size: 1.05cqw; }
+  .sf-content img { opacity: 0; }
+  .sf-brand { left: 3.65%; width: 21%; }
+  .sf-brand img { width: 14.7cqw; }
+  .sf-links { left: 29.7%; width: 11%; }
+  .sf-links a { line-height: 1.52cqw; }
+  .sf-contact { left: 44%; width: 19%; }
+  .sf-contact a { line-height: 1.86cqw; }
+  .sf-hours { left: 65.8%; width: 17%; }
+  .sf-follow { left: 85.7%; width: 11%; }
+  .sf-follow img { width: 100%; }
+  .sf-content .sf-bottom { top: 82%; left: 3.65%; right: 3.65%; }
+  .sf-content ::selection { background: #ffe1a6; color: #091527; }
+}
+@media (max-width: 759px), (forced-colors: active) {
+  .sf-content { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; padding: 22px 5%; }
+  .sf-brand img { width: 174px; margin-bottom: 8px; }
+  .sf-follow img { width: 138px; }
+  .sf-links a, .sf-contact a { padding-block: 2px; }
+  .sf-contact a { overflow-wrap: anywhere; }
+  .sf-bottom { grid-column: 1 / -1; flex-wrap: wrap; border-top: 1px solid #546574; padding-top: 12px; font-size: 12px; }
+}
+@media (max-width: 460px) {
+  .sf-brand, .sf-contact, .sf-hours { grid-column: 1 / -1; }
+}
+
